@@ -472,11 +472,11 @@ export default function WeatherApp() {
       <section className="relative z-10 mx-auto flex max-w-5xl flex-col gap-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="mb-2 text-sm font-medium uppercase tracking-[0.3em] text-sky-100">Open-Meteo Live</p>
+            <p className="mb-2 text-sm font-medium uppercase tracking-[0.3em] text-sky-100">Weather Clock</p>
             <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
               {isRainy ? "Let it rain" : timeTheme.isNight ? "Night forecast" : "Today's forecast"}
             </h1>
-            <p className="mt-3 max-w-xl text-slate-200">Search any city and get live weather data powered by Open-Meteo.</p>
+            <p className="mt-3 max-w-xl text-slate-200">Search any city to see its live weather and local time.</p>
           </div>
 
           <form onSubmit={handleSearch} className="flex w-full gap-2 md:w-[460px]">
