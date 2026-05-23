@@ -1,3 +1,4 @@
+import { FORECAST_DAYS, SUGGESTION_LIMIT } from "../constants/appConstants";
 import { getDayLabel } from "../utils/timeUtils";
 
 const GEOCODING_BASE_URL = "https://geocoding-api.open-meteo.com/v1/search";
@@ -13,7 +14,7 @@ export async function fetchCitySuggestions(cityName) {
   const geoUrl = new URL(GEOCODING_BASE_URL);
   geoUrl.search = new URLSearchParams({
     name: trimmedCity,
-    count: "6",
+    count: String(SUGGESTION_LIMIT),
     language: "en",
     format: "json",
   }).toString();
@@ -65,7 +66,7 @@ export async function fetchWeatherByLocation(location) {
     current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
     timezone: "auto",
-    forecast_days: "4",
+    forecast_days: String(FORECAST_DAYS),
   }).toString();
 
   const response = await fetch(weatherUrl.toString());
